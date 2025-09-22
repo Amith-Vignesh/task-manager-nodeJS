@@ -36,4 +36,66 @@ This project was developed as part of my Node.js learning journey and includes f
 ---
 
 ## 📂 Project Structure
+```
+task-manager/
+│-- src/
+│ │-- db/ # Database connection
+│ │-- middleware/ # Authentication middleware
+│ │-- models/ # User and Task models
+│ │-- routers/ # Express route handlers
+│ │-- emails/ # SendGrid email functions
+│ └-- index.js # App entry point
+│
+│-- .env # Environment variables
+│-- package.json # Dependencies and scripts
+└-- README.md
+
+```
+## ⚙️ Installation & Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/<your-username>/task-manager-nodeJS.git
+   cd task-manager-nodeJS
+
+2. **Install dependencies**
+    ```
+    npm install
+3. **Setup environment variables**
+    Create a .env file in the root folder and add:
+    ```
+    PORT=3000
+    MONGODB_URL=mongodb://127.0.0.1:27017/task-manager-api
+    JWT_SECRET=your_jwt_secret
+    SENDGRID_API_KEY=your_sendgrid_api_key
+
+4. **Run the project**
+    ```
+    npm run dev
+
+## 📌 API Endpoints
+- 👤 Users
+    - POST /users → Register a new user
+    - POST /users/login → Login user
+    - POST /users/logout → Logout user
+    - GET /users/me → Get logged-in user profile
+    - PATCH /users/me → Update user profile
+    - DELETE /users/me → Delete user account
+
+ - ✅ Tasks
+    - POST /tasks → Create a task
+    - GET /tasks → Get all tasks (with filtering, sorting, pagination)
+    - GET /tasks/:id → Get task by ID
+    - PATCH /tasks/:id → Update task
+    - DELETE /tasks/:id → Delete task
+
+## 🛠️ Technologies Used
+
+- Node.js + Express → Server & API
+- MongoDB + Mongoose → Database
+- JWT (jsonwebtoken) → Authentication
+- Multer → File uploads
+- SendGrid → Email service
+- bcryptjs → Password hashing
+
 
