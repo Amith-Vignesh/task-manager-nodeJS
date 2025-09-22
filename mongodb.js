@@ -1,5 +1,8 @@
 /**
- * Sample File to access monogodb without mongoose.
+ * MongoDB connection and basic CRUD operations using the native MongoDB driver.
+ *
+ * This script connects to a MongoDB database, creates a collection if it doesn't exist,
+ * performs basic CRUD operations, and closes the connection.
  */
 
 const { MongoClient, ObjectId } = require('mongodb');

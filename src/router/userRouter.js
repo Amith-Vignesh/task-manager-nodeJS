@@ -135,7 +135,10 @@ userRouter.post('/users/me/avatar', auth, upload.single('avatar'), async (req, r
  
   /** sharp node package is used to resize the picture and store it like in buffer format */
   const SharpBuffer = await sharp(req.file.buffer).png().resize({ width: 250, height: 250}).toBuffer();
+
+  /** alternatively we can store the image in buffer format without resizing */
   // req.user.avatar = req.file.buffer;
+  
   req.user.avatar = SharpBuffer;
   await req.user.save();
   res.status(200).send(req.user);
