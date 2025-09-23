@@ -1,6 +1,6 @@
 /**
  * Express router for handling task-related operations.
- * 
+ *
  * @module taskRouter
  */
 
@@ -32,7 +32,6 @@ taskRouter.post("/tasks", auth, async (req, res) => {
   }
 });
 
-
 /**
  * Update an existing task for the authenticated user.
  *
@@ -54,7 +53,6 @@ taskRouter.patch("/tasks/:id", auth, async (req, res) => {
   if (!validateTaskParam) {
     res.status(400).send({ error: "Invalid params" });
   }
-
   try {
     const _id = req.params.id;
     // const tasks = await Task.findByIdAndUpdate(_id, req.body, {new: true, runValidators: true})
@@ -71,7 +69,6 @@ taskRouter.patch("/tasks/:id", auth, async (req, res) => {
     res.status(500).send(e.message);
   }
 });
-
 
 /**
  * Delete a task for the authenticated user.
