@@ -32,6 +32,7 @@ This project was developed as part of my Node.js learning journey and includes f
 - **Authentication:** JWT (JSON Web Token), bcrypt.js
 - **Email Service:** SendGrid
 - **File Upload:** Multer
+- **Testing:** Jest, Supertest
 
 ---
 
@@ -44,8 +45,10 @@ task-manager/
 │ │-- models/ # User and Task models
 │ │-- routers/ # Express route handlers
 │ │-- emails/ # SendGrid email functions
-│ └-- index.js # App entry point
-│
+│ |-- app.js 
+| └-- index.js # App entry point
+|  
+│-- tests/ # Testing using jest
 │-- .env # Environment variables
 │-- package.json # Dependencies and scripts
 └-- README.md
@@ -62,7 +65,7 @@ task-manager/
     ```
     npm install
 3. **Setup environment variables**
-    Create a .env file in the root folder and add:
+    Create a dev.env and test.env file in the root folder and add with different database name in test.env:
     ```
     PORT=3000
     MONGODB_URL=mongodb://127.0.0.1:27017/task-manager-api
@@ -97,5 +100,20 @@ task-manager/
 - Multer → File uploads
 - SendGrid → Email service
 - bcryptjs → Password hashing
+- Jest + Supertest → testing
 
+## 🧪 Testing
+
+This project includes automated tests written with the **Jest** framework.  
+All major endpoints for **Users** and **Tasks** have been tested to ensure reliability.
+
+- Tests are located in the `/tests` folder.
+- Includes unit tests and integration tests for:
+  - User authentication & profile management
+  - Task creation, update, retrieval, and deletion
+- Uses `supertest` for API endpoint testing.
+
+### Run Tests
+```bash
+npm test
 
